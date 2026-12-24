@@ -1,6 +1,12 @@
 import os
 import substance_painter.ui
-from PySide2 import QtWidgets, QtCore, QtGui
+
+try:  # Painter 10.1 and newer
+    from PySide6 import QtWidgets, QtCore, QtGui
+    from PySide6.QtGui import QAction
+except ImportError:  # older versions
+    from PySide2 import QtWidgets, QtCore, QtGui
+    from PySide2.QtWidgets import QAction
 
 
 substance_ui_elements = []
@@ -30,7 +36,7 @@ def show_widget():
 
 def start_plugin():
     # Create a text widget for a menu
-    Action = QtWidgets.QAction("Hello", triggered=show_widget)
+    Action = QAction("Hello", triggered=show_widget)
     # Add this widget to the existing Window menu of the application
     substance_painter.ui.add_action(substance_painter.ui.ApplicationMenu.Window, Action)
     # Store the widget for proper cleanup later when stopping the plugin
